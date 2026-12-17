@@ -1,0 +1,49 @@
+{
+  "id": "classical-linear-v0",
+  "version": "0.1.0",
+  "description": "Hand-set linear mix of classical photo measurements. Not fit to Pawpularity. Low-confidence features are dropped and the remaining weights are renormalized.",
+  "featureOrder": [
+    "sharpness",
+    "exposure",
+    "contrast",
+    "color",
+    "size",
+    "centering",
+    "eyes",
+    "background"
+  ],
+  "weights": [0.22, 0.16, 0.1, 0.08, 0.16, 0.12, 0.1, 0.06],
+  "labels": [
+    "Sharpness",
+    "Exposure",
+    "Contrast",
+    "Color",
+    "Subject size",
+    "Centering",
+    "Eye contact",
+    "Quiet background"
+  ],
+  "scoreRange": [0, 100],
+  "input": {
+    "features": {
+      "name": "features",
+      "dtype": "float32",
+      "shape": [1, 8],
+      "range": [0, 1]
+    },
+    "mask": {
+      "name": "mask",
+      "dtype": "float32",
+      "shape": [1, 8],
+      "values": "1 = use this feature, 0 = drop it and renormalize"
+    }
+  },
+  "output": {
+    "score": {
+      "name": "score",
+      "dtype": "float32",
+      "shape": [1, 1],
+      "range": [0, 100]
+    }
+  }
+}
